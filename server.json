@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "ai.paidsync/meta-ads-mcp",
+  "description": "Run Meta Ads on Facebook and Instagram from any AI assistant. 82 tools, full write access.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paidsync.ai/mcp"
+    }
+  ]
+}
