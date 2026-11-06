@@ -30,13 +30,13 @@ Three properties that set this Meta Ads MCP apart from Meta's own reference conn
 {
   "mcpServers": {
     "paidsync": {
-      "url": "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
+      "url": "https://mcp.paidsync.ai/mcp"
     }
   }
 }
 ```
 
-Get your API key at [paidsync.ai/signup](https://paidsync.ai/signup?plan=free).
+No API key is needed: sign in when your client asks. Start free at [paidsync.ai/signup](https://paidsync.ai/signup?plan=free).
 
 ### claude.ai (web), ChatGPT, Gemini, Cursor, Windsurf, Perplexity
 
