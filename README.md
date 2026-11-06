@@ -1,14 +1,14 @@
 # Meta Ads MCP
 
-A Model Context Protocol (MCP) server that lets AI assistants (Claude, ChatGPT, Gemini, Cursor, Perplexity, or any MCP client) run Meta Ads end to end on Facebook and Instagram. 82 typed tools with full write access, built by a Meta Tech Partner, approval-gated writes, and 13 more ad and measurement platforms in the same session. 460+ tools across 14 platforms in total.
+A Model Context Protocol (MCP) server that lets AI assistants (Claude, ChatGPT, Gemini, Cursor, Perplexity, or any MCP client) run Meta Ads end to end on Facebook and Instagram. 92 typed tools with full write access, built by a Meta Tech Partner, approval-gated writes, and 13 more ad and measurement platforms in the same session. 630+ tools across 14 platforms in total.
 
 **Also known as a Facebook Ads MCP.** Meta owns Facebook and Instagram, and its ads API covers both surfaces from one connection. If you searched for a Facebook Ads MCP, this is the same product.
 
-**Hosted at [paidsync.ai](https://paidsync.ai). Free plan: 15 tasks a month, no card required.**
+**Hosted at [paidsync.ai](https://paidsync.ai). Free plan: 100 tasks a month, no card required.**
 
 [![MCP](https://img.shields.io/badge/MCP-server-black?logo=anthropic&logoColor=white)](https://modelcontextprotocol.io)
 [![Hosted](https://img.shields.io/badge/hosted-paidsync.ai-0077B6)](https://paidsync.ai/meta-ads-mcp)
-[![Free plan](https://img.shields.io/badge/free%20plan-15%20tasks%2Fmo-7CB518)](https://paidsync.ai/signup?plan=free)
+[![Free plan](https://img.shields.io/badge/free%20plan-100%20tasks%2Fmo-7CB518)](https://paidsync.ai/signup?plan=free)
 [![Meta Tech Partner](https://img.shields.io/badge/Meta-Tech%20Partner-1877F2)](https://paidsync.ai/meta-ads-mcp)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
@@ -18,9 +18,9 @@ PaidSync's Meta Ads MCP surface, exposed to any AI assistant that speaks the Mod
 
 Three properties that set this Meta Ads MCP apart from Meta's own reference connector and every current community option:
 
-1. **82 Meta tools with full write access.** Campaign duplication (`duplicate_fb_campaign`), Advantage+ audience expansion, DCO creatives via `create_fb_dco_ad`, image and video uploads with `validate_fb_ad_assets` pre-publish checks, custom, lookalike, and engagement audiences, automated rules, pixels, custom conversions, billing transactions, and performance reporting with breakdowns by placement, device, country, age, gender, and time.
-2. **Deeper write surface than Meta's official connector.** Meta's first-party Ads AI Connector covers reporting, campaign management, catalog management, and signal diagnostics. PaidSync's Meta surface is 82 tools including duplication, DCO creatives, dayparting, and automated rules. Both can run side by side in the same MCP client.
-3. **13 more platforms in the same session.** Google Ads (133 tools), LinkedIn (25), TikTok (13), GA4 (26), GTM (39), Search Console (6), Merchant Center (16), plus Microsoft, Snapchat, Reddit, Pinterest, X Ads, and ChatGPT Ads. Cross-platform attribution and reporting land in one conversation, not four tabs.
+1. **92 Meta tools with full write access.** Campaign duplication (`duplicate_fb_campaign`), Advantage+ audience expansion, DCO creatives via `create_fb_dco_ad`, image and video uploads with `validate_fb_ad_assets` pre-publish checks, custom, lookalike, and engagement audiences, automated rules, pixels, custom conversions, billing transactions, and performance reporting with breakdowns by placement, device, country, age, gender, and time.
+2. **Deeper write surface than Meta's official connector.** Meta's first-party Ads AI Connector covers reporting, campaign management, catalog management, and signal diagnostics. PaidSync's Meta surface is 92 tools including duplication, DCO creatives, dayparting, and automated rules. Both can run side by side in the same MCP client.
+3. **13 more platforms in the same session.** Google Ads (158 tools), LinkedIn (34), TikTok (24), GA4 (26), GTM (39), Search Console (6), Merchant Center (16), plus Microsoft, Snapchat, Reddit, Pinterest, X Ads, and ChatGPT Ads. Cross-platform attribution and reporting land in one conversation, not four tabs.
 
 ## Getting started (hosted, recommended)
 
@@ -86,9 +86,9 @@ Full live catalog at `paidsync_context({ include_tools: ['meta_ads'] })`.
 
 | Plan | Price | Tasks | Notes |
 |---|---|---|---|
-| Free | $0/mo | 15 | No card required, all 14 platforms |
-| Pro | From $99/mo | Up to 4,000 | Solo operators and small teams |
-| Team | From $249/mo | 6,000 (5 seats) | Agencies and in-house teams |
+| Free | $0/mo | 100 | No card required, all 14 platforms |
+| Pro | From $99/mo | Up to 6,000 | Solo operators and small teams |
+| Team | From $249/mo | 10,000 (up to 20 seats) | Agencies and in-house teams |
 | Done For You | Custom | Managed | PaidSync runs the accounts |
 
 ## Safety model
@@ -103,14 +103,14 @@ Full live catalog at `paidsync_context({ include_tools: ['meta_ads'] })`.
 | | PaidSync | Meta official Ads AI Connector |
 |---|---|---|
 | Built by | PaidSync, Meta Tech Partner | Meta, first party |
-| Meta coverage | 82 tools, full write access | Reporting, campaign management, catalog management, signal diagnostics |
+| Meta coverage | 92 tools, full write access | Reporting, campaign management, catalog management, signal diagnostics |
 | Platform scope | 14 (Google, Meta, LinkedIn, TikTok, X Ads, GA4, GTM, GSC, and more) | Meta only |
 | Campaign duplication | Yes, `duplicate_fb_campaign` (paused) | Campaign create and edit |
 | DCO creatives | Yes | Ad creation via natural language |
 | Automated rules | Yes | Not named in the capability areas Meta describes |
 | Catalog management | Not in Meta tool set | Yes, named capability |
 | Measurement stack (GA4, GTM, GSC) | Yes, same session | No |
-| Price | Free $0 (15 tasks), Pro from $99/mo | See Meta's own connector documentation |
+| Price | Free $0 (100 tasks), Pro from $99/mo | See Meta's own connector documentation |
 
 The Meta column lists capability areas rather than a tool count, because Meta ships continuously and any count printed here would go stale without warning. Check Meta's own connector documentation for current coverage, and open an issue if this table drifts.
 
