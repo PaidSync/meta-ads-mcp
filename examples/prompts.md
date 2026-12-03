@@ -1,115 +1,87 @@
-# Meta Ads example prompts
+# Meta Ads prompts
 
-Paste any of these into Claude, ChatGPT, Gemini, Cursor, or Perplexity once PaidSync is connected. Every prompt below maps to real tools in the Meta surface, and the tool names are listed under each one so you can see what the assistant will call.
+Paste these into Claude, ChatGPT, Cursor, Codex or any MCP client once PaidSync is connected.
 
-Start any session with `paidsync_context({ include_tools: ['meta_ads'] })` so the assistant loads the live Meta catalog first. Writes are approval-gated, so you will see a proposal in chat before anything changes.
+Most prompts below that change something preview first and wait for your confirmation. Checks vary by tool: some configuration and upload tools apply on the first call, so read the tool's notes before you approve.
 
-## Setup and account selection
-
-```
-Connect my Facebook Ads account, list every ad account I can access, and set the
-one named "Acme DTC" as active. Then show me which Facebook Pages and Instagram
-accounts are linked to it.
-```
-Tools: `connect_facebook_ads`, `list_fb_ad_accounts`, `set_fb_ad_account`, `list_fb_pages`, `list_fb_instagram_accounts`
-
-## Reporting
+## 1. Weekly read
 
 ```
-Pull Meta performance for the last 7 days. Spend, purchases, CPA, and ROAS at the
-campaign level, sorted by spend. Flag anything spending over $500 with fewer than
-5 purchases.
+Show me the last 7 days by campaign, then by placement, and tell me which ad sets are pacing under budget.
 ```
-Tools: `get_fb_campaign_performance`, `get_fb_performance`
+
+Tools: `get_fb_performance`, `get_fb_performance_by_placement`, `get_fb_budget_pacing`
+
+## 2. Pause the expensive ones, previewed
 
 ```
-Break my last 30 days of Meta spend down by placement, then by device, then by
-country, then by age and gender. Tell me which slice is quietly eating budget
-with no purchases, and which age bracket I should exclude.
+Which ads have a cost per purchase above $60 this week? Preview pausing their ad sets. Do not apply yet.
 ```
-Tools: `get_fb_performance_by_placement`, `get_fb_performance_by_device`, `get_fb_performance_by_country`, `get_fb_performance_by_age_gender`
+
+Tools: `get_fb_ad_performance`, `pause_fb_adset`
+
+## 3. Audience breakdown
 
 ```
-Show me Meta performance by hour of day and day of week for the last 30 days.
-If evenings convert twice as well as mornings, propose a dayparting schedule.
+Break down last month's results by age and gender, then by country.
 ```
-Tools: `get_fb_performance_by_time`, `set_fb_adset_schedule`
+
+Tools: `get_fb_performance_by_age_gender`, `get_fb_performance_by_country`
+
+## 4. Delivery issues
 
 ```
-Am I on pace to spend my Meta budget this month? Show budget pacing per campaign
-and tell me which ad sets need a budget change to land on target.
+Are any of my ads or ad sets stuck in review or limited? Tell me why.
 ```
-Tools: `get_fb_budget_pacing`, `get_fb_adset_performance`
 
-## Optimization and cleanup
+Tools: `get_delivery_issues`
 
-```
-List every active Meta campaign, pull ad-level performance for the last 14 days,
-and pause any ad with more than 50 clicks and zero purchases. Show me the list
-before you pause anything.
-```
-Tools: `list_fb_campaigns`, `get_fb_ad_performance`, `pause_fb_ad`
+## 5. Pixel check
 
 ```
-My best Meta campaign is "Q3 Prospecting". Duplicate it paused, raise the ad set
-budget by 30% on the duplicate, and leave the original untouched.
+Is my pixel firing purchase events? Show the last 7 days of pixel events.
 ```
-Tools: `duplicate_fb_campaign`, `list_fb_adsets`, `update_fb_adset_budget`
+
+Tools: `list_fb_pixels`, `get_fb_pixel_events`
+
+## 6. Lookalike, previewed
 
 ```
-Create an automated rule on my Meta account that pauses any ad set whose cost per
-purchase goes above $75 over a 3 day window, and notifies me when it fires.
+Build a lookalike audience from my purchasers list, as a preview.
 ```
-Tools: `create_fb_automated_rule`
 
-## Building campaigns
+Tools: `create_fb_lookalike_audience`
 
-```
-Build a new Meta conversions campaign called "Winter Launch". One ad set targeting
-US women 25 to 44 interested in skincare, $80 a day, optimizing for purchases.
-Show me the structure before you create anything.
-```
-Tools: `create_fb_campaign`, `search_fb_interests`, `create_fb_adset`
+## 7. Test a new audience
 
 ```
-Upload these three images and this video, build the creative with my primary text
-and headline, then create the ads in the "Winter Launch" ad set. Validate the
-assets before publishing.
+Duplicate my best ad set with a new interest audience, paused.
 ```
-Tools: `upload_fb_ad_image`, `upload_fb_ad_video`, `validate_fb_ad_assets`, `create_fb_creative`, `create_fb_ad`
+
+Tools: `duplicate_fb_adset`, `search_fb_interests`
+
+## 8. Lead forms
 
 ```
-Build a DCO ad in the "Winter Launch" ad set with 4 images, 3 headlines, and 2
-primary texts so Meta can mix and match the combinations.
+Show the leads count and cost per lead for each lead form this month.
 ```
-Tools: `create_fb_dco_ad`
 
-## Audiences
+Tools: `list_fb_lead_forms`, `get_fb_adset_performance`
 
-```
-Create a custom audience of everyone who purchased in the last 180 days, then a
-1% lookalike of that audience for the United States, and tell me the estimated
-reach of each.
-```
-Tools: `create_fb_custom_audience`, `create_fb_lookalike_audience`, `get_fb_audience_insights`
+## 9. Pick an account
 
 ```
-Build an engagement audience of everyone who watched 50% or more of my Instagram
-video ads in the last 90 days, and show me interest targets close to "home fitness"
-that I am not already using.
+List my Meta ad accounts and switch to the one for the EU store.
 ```
-Tools: `create_fb_engagement_audience`, `search_fb_interests`
 
-## Signals and billing
+Tools: `list_fb_ad_accounts`, `set_fb_ad_account`
 
-```
-List my Meta pixels, show the events each one fired in the last 7 days, and tell
-me which custom conversions have stopped receiving data.
-```
-Tools: `list_fb_pixels`, `get_fb_pixel_events`, `list_fb_custom_conversions`
+## 10. Ad Library
 
 ```
-Pull my Meta billing transactions for the last 3 months and reconcile the totals
-against reported campaign spend for the same period.
+What ads are competitors running in the Meta Ad Library for 'running shoes'?
 ```
-Tools: `get_fb_billing_transactions`, `get_fb_performance`
+
+Tools: `search_ad_library`
+
+Tool names come from the PaidSync tool pages on paidsync.ai. `paidsync_context` returns the live catalog.
