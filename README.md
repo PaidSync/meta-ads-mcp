@@ -21,9 +21,9 @@ There is no API key in the address and nothing to install or host. Each client s
 
 ### ChatGPT
 
-1. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
+1. The PaidSync app is listed in ChatGPT's directory. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
 2. Click Install plugin and sign in with your PaidSync login.
-3. If your workspace does not show the directory, turn on Developer mode in ChatGPT settings, add a remote MCP server with the address above and choose OAuth.
+3. To add it as a custom MCP server instead, use ChatGPT on the web ([OpenAI's guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)): open Plugins, select `+`, then Add custom MCP server. Enter a name and the server address above, choose OAuth, review the risk warning, select Create as a plugin, then install the plugin and start a new chat. Workspace permissions can restrict this.
 
 ChatGPT's app makes Meta changes as well as reports.
 
@@ -107,16 +107,18 @@ More in [`examples/prompts.md`](./examples/prompts.md).
 
 These run on the PaidSync server, whatever client you use.
 
-- **Dry run first.** Create tools, and most update tools, return a preview by default (`dry_run`) and change nothing until a second, explicit call.
-- **Confirmation for hard-to-undo moves.** Pauses, enables and removals refuse to run without `confirm_destructive`.
-- **Safe starting state.** New campaigns start paused or as drafts unless you ask for them live.
-- **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before every tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
+Checks vary by tool. Most campaign creates and updates preview first; some configuration and upload tools apply on the first call.
+
+- **Dry run first.** Most campaign create and update tools return a preview by default (`dry_run`) and change nothing until a second, explicit call. Some Google Analytics, Tag Manager and upload tools have no dry run.
+- **Confirmation for hard-to-undo moves.** On the campaign tools, pauses, enables, removals and budget changes refuse to run without `confirm_destructive`.
+- **Safe starting state.** New Google Ads and Meta campaigns start paused, and new LinkedIn campaigns start as drafts, unless you ask for them live.
+- **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before a tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
 - **Approval cards and Undo** live in the PaidSync web workspace. Over MCP, the approval step is your client's own prompt.
 - **Tokens.** Platform tokens are stored encrypted (AES-256-GCM) in Google Cloud in the United States and deleted when you disconnect.
 
 ## How it compares with Meta's own server
 
-Meta's developer documentation describes its own ads MCP server as "a Meta-hosted Model Context Protocol server that lets you manage Meta ads directly from an AI agent", remote-hosted at `https://mcp.facebook.com/ads` (quoted from developers.facebook.com, read 26 October 2026). If you only advertise on Meta, start there. PaidSync fits when Meta is one of several channels and you want Google Ads, LinkedIn, GA4, Tag Manager and Search Console in the same connection, with the dry-run and confirmation checks above on every platform.
+[Meta's ads MCP overview](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) says its own ads MCP server is hosted remotely at `https://mcp.facebook.com/ads` and works with any MCP-compatible AI agent (read 3 December 2026). If you only advertise on Meta, start there. PaidSync fits when Meta is one of several channels and you want Google Ads, LinkedIn, GA4, Tag Manager and Search Console in the same connection. Checks vary by tool on PaidSync too: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call.
 
 ## FAQ
 
@@ -126,11 +128,11 @@ Add PaidSync from the [Claude connector directory](https://claude.ai/directory/c
 
 ### How do I connect Meta Ads to ChatGPT?
 
-Install PaidSync from Plugins in ChatGPT, sign in, then ask "Connect my Meta Ads". If your workspace has no directory, add a remote MCP server with the address above in Developer mode and choose OAuth.
+Install PaidSync from Plugins in ChatGPT, sign in, then ask "Connect my Meta Ads". To add it as a custom MCP server instead, follow the ChatGPT steps in the Quickstart above.
 
 ### What is the best MCP server for Meta Ads?
 
-It depends on the job. Meta's own hosted server is the natural start if Meta is your only channel. PaidSync is built for teams that run Meta next to Google Ads, LinkedIn and other platforms and want one connection and one set of checks. Compare the tool lists against the tasks you actually run.
+It depends on the job. [Meta's own hosted server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) is the natural start if Meta is your only channel. PaidSync is built for teams that run Meta next to Google Ads, LinkedIn and other platforms in one connection. Compare the tool lists against the tasks you actually run.
 
 ### Do I need a Meta developer app or an access token?
 
@@ -138,7 +140,7 @@ No. You sign in on Meta's own Facebook screen. There is no app to create and no 
 
 ### Is it safe to let an AI change my ads?
 
-You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before every tool call, and PaidSync previews creates and most updates as a dry run, refuses pauses and removals without an explicit confirmation, and starts new campaigns paused or as drafts. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
+You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before a tool call. On PaidSync, checks vary by tool: most campaign creates and updates preview as a dry run first, campaign pauses and removals need an explicit confirmation, and new Google Ads and Meta campaigns start paused (LinkedIn as drafts). Some configuration and upload tools apply on the first call. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
 
 ## Where the numbers come from
 
