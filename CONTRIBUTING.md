@@ -14,13 +14,13 @@ A tool bug is any Meta tool that errors, returns the wrong data, or writes somet
 4. Your MCP client and version, for example Claude Desktop, Cursor, Claude Code.
 5. Roughly when it happened, with a timezone, so we can find the run in logs.
 
-Never paste your API key, access token, or the `?key=` part of your MCP URL into an issue. If you already did, rotate the key at [paidsync.ai/dashboard](https://paidsync.ai/dashboard) first.
+Never paste an API key, access token or customer data into an issue. If you already did, rotate the key in the PaidSync dashboard first.
 
 Anything involving live spend, billing, or account access is faster by email at [support@paidsync.ai](mailto:support@paidsync.ai). Put "Meta MCP" in the subject.
 
 ## Request a tool
 
-Meta Ads currently exposes 82 tools. If the one you need is missing, open an issue titled `Tool request: <what it does>` and cover:
+Meta Ads currently exposes 92 tools. If the one you need is missing, open an issue titled `Tool request: <what it does>` and cover:
 
 1. The job to be done in one sentence, for example "exclude a saved audience at the ad set level".
 2. The Meta Marketing API endpoint or field it maps to, if you know it.

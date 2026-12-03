@@ -1,52 +1,53 @@
-# Claude Code (CLI)
+# Claude Code setup
 
-## 1. Get your key
+PaidSync is a hosted remote MCP server. There is nothing to install and no key to paste.
 
-Sign up at [paidsync.ai/signup](https://paidsync.ai/signup?plan=free), open the dashboard, and copy your MCP URL. It looks like `https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY`.
-
-## 2. Add the server
+## 1. Add the server
 
 ```bash
-claude mcp add --transport http paidsync "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
 ```
 
-Add it for every project on this machine instead of just the current one:
+That registers the server for the current project. Add `--scope user` to make it available in every project.
 
-```bash
-claude mcp add --transport http --scope user paidsync "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
-```
+## 2. Sign in
 
-Keep the key out of the command history by putting it in your shell profile first:
+Start a session, type `/mcp`, pick `paidsync` and sign in with your PaidSync login in the browser window that opens. Claude Code stores the OAuth token for you. New to PaidSync? Continue with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
 
-```bash
-export PAIDSYNC_MCP_KEY="your_api_key"
-claude mcp add --transport http paidsync "https://mcp.paidsync.ai/mcp?key=$PAIDSYNC_MCP_KEY"
-```
-
-## 3. Verify
+## 3. Check it
 
 ```bash
 claude mcp list
 ```
 
-You should see `paidsync` with a connected status. Then check it from inside a session:
+Then, inside a session:
 
-```bash
-claude -p "Call paidsync_context with include_tools ['meta_ads'] and list the first 10 Meta tool names."
+```
+List my Meta ad accounts and show last 7 days spend by campaign.
 ```
 
-A working connection returns real tool names such as `list_fb_campaigns`, `get_fb_campaign_performance`, and `duplicate_fb_campaign`. Meta Ads exposes 82 tools.
+## 4. Connect Meta Ads
 
-Confirm the Meta account itself is connected:
+If the assistant finds no Meta Ads account, the MCP link works but the ad account is not connected yet. Ask:
 
-```bash
-claude -p "Run paidsync_exec with tool list_fb_ad_accounts and show me the account names and IDs."
+```
+Connect my Meta Ads
 ```
 
-If that returns nothing, connect Facebook Ads once via OAuth at [paidsync.ai/dashboard](https://paidsync.ai/dashboard), or ask the assistant to run `connect_facebook_ads` and follow the link it returns.
+Open the link it returns and sign in on the platform's own screen.
+
+## Headless runs
+
+For runs where nobody can sign in, send a PaidSync API key in a header, never in the URL, where it would end up in logs:
+
+```bash
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp --header "Authorization: Bearer $PAIDSYNC_API_KEY"
+```
+
+Applying a change to Google Ads still requires the OAuth sign-in. On other platforms a key can apply changes too, so treat it like a password and prefer OAuth.
 
 ## Troubleshooting
 
-- `claude mcp list` shows failed. The key in the URL is wrong or expired. Copy it again from the dashboard.
-- Tools list looks tiny. That is expected. PaidSync ships three meta-tools, `paidsync_context`, `paidsync_tool_detail`, and `paidsync_exec`. The full catalog is discovered through `paidsync_context`.
-- Remove and re-add: `claude mcp remove paidsync`, then run the add command again.
+- **`paidsync` missing from `claude mcp list`.** The add command ran in another directory with local scope. Run it again with `--scope user`.
+- **Only a few tools listed.** Expected. PaidSync lists a starter set. `paidsync_context` returns the full grouped catalog and `paidsync_tool_detail` gives a tool's exact arguments.
+- **Sign-in loop or 401.** Type `/mcp`, pick `paidsync` and sign in again.

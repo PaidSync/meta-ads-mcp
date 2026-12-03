@@ -1,138 +1,32 @@
-# Meta Ads MCP, installation guide for AI agents
+# Installing the PaidSync Meta Ads MCP server
 
-> This file is written for AI agents (Claude, Cline, Cursor, Windsurf, Copilot). It tells you exactly how to connect a user to the PaidSync Meta Ads MCP server. Follow it step by step.
+Instructions for an AI agent that is setting this server up for a user.
 
-## What this server does
+PaidSync's hosted Meta Ads MCP server: 92 Meta tools (53 read, 36 write, 3 for the connection), part of 630+ tools across 14 platforms on one connection.
 
-PaidSync is a hosted MCP server. Meta Ads (Facebook and Instagram) exposes 82 typed tools with full write access, built by a Meta Tech Partner. The same endpoint also carries 13 more platforms, 460+ tools across 14 platforms in total, so cross-channel work happens in one session.
+## Server
 
-Meta tool coverage includes campaign, ad set, and ad lifecycle, campaign duplication, creative upload and DCO, custom, lookalike, and engagement audiences, automated rules, pixels and custom conversions, billing transactions, and performance reporting broken down by placement, device, country, age and gender, and time.
+- Transport: Streamable HTTP
+- Address: `https://mcp.paidsync.ai/mcp`
+- Auth: OAuth. The client signs the user in to PaidSync on first use. Do not put a key in the URL.
 
-Writes are approval-gated. Every mutation is proposed in chat before it applies. Destructive writes need a second confirmation.
+## Steps by client
 
-## Step 1, get an API key
+- **Claude Code:** `claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp`, then `/mcp` in a session to sign in. Add `--scope user` for every project.
+- **Cursor:** add `{"mcpServers": {"paidsync": {"url": "https://mcp.paidsync.ai/mcp"}}}` to `.cursor/mcp.json` or `~/.cursor/mcp.json`, then sign in from Cursor Settings, MCP.
+- **Windsurf:** the same entry with `serverUrl` in `~/.codeium/windsurf/mcp_config.json`.
+- **Codex:** `codex mcp add paidsync --url https://mcp.paidsync.ai/mcp`, then `codex mcp login paidsync`.
+- **Claude (claude.ai, Desktop):** the user adds PaidSync from the connector directory (https://claude.ai/directory/connectors/paidsync-mcpp) or as a custom connector with the address above. An agent cannot do this step for them.
+- **ChatGPT:** the user installs PaidSync from Plugins (https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or adds a remote MCP server with the address above in Developer mode, choosing OAuth.
 
-Tell the user: "Sign up free at https://paidsync.ai/signup?plan=free, open https://paidsync.ai/dashboard, and copy your MCP URL. It looks like `https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY`."
+## After connecting
 
-Free plan is 15 tasks a month, no card required. The key lives in the URL query string. The base endpoint is `https://mcp.paidsync.ai/mcp` and the transport is streamable HTTP.
+1. Ask the user to say "Connect my Meta Ads" and open the link, which goes to the platform's own sign-in screen.
+2. Verify with: "List my Meta ad accounts and show last 7 days spend by campaign."
+3. Call `paidsync_context` for the grouped tool catalog and `paidsync_tool_detail` for a tool's exact arguments.
 
-Never print the user's key back into chat, a commit, or an issue.
+## Rules for the agent
 
-## Step 2, add the server to the client
-
-### Claude Code (CLI)
-
-```bash
-claude mcp add --transport http paidsync "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
-```
-
-### Claude Desktop
-
-Add to `claude_desktop_config.json` (Settings, Developer, Edit Config), then restart the app:
-
-```json
-{
-  "mcpServers": {
-    "paidsync": {
-      "url": "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
-    }
-  }
-}
-```
-
-### Cursor
-
-Add to `.cursor/mcp.json` in the workspace:
-
-```json
-{
-  "mcpServers": {
-    "paidsync": {
-      "url": "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
-    }
-  }
-}
-```
-
-### Windsurf
-
-Add to `~/.codeium/windsurf/mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "paidsync": {
-      "url": "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
-    }
-  }
-}
-```
-
-### Cline (VS Code)
-
-In the Cline MCP settings panel, add a remote server. Name `paidsync`, URL `https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY`, transport streamable HTTP.
-
-### claude.ai web, ChatGPT, Gemini, Perplexity, Copilot
-
-Add a custom MCP integration with the same URL. Per-client walkthroughs are linked from the README.
-
-## Step 3, connect the Meta account
-
-The MCP connection alone does not grant access to ad accounts. The user connects Facebook Ads once via OAuth at https://paidsync.ai/dashboard, or you can run `connect_facebook_ads` and hand the user the link it returns. Takes about 30 seconds.
-
-Then run `list_fb_ad_accounts` and `set_fb_ad_account` so the session has an active account.
-
-## Architecture note, read this before calling anything
-
-PaidSync uses a thin-dispatcher pattern. `tools/list` shows only three meta-tools, not the full catalog:
-
-- `paidsync_context`, call this first in every session. Returns the active account, connected platforms, and the grouped tool catalog.
-- `paidsync_tool_detail`, fetch the argument schema for one tool on demand.
-- `paidsync_exec`, run any tool by name.
-
-A lean `tools/list` is not the capability set. Never tell the user a Meta capability is missing before calling `paidsync_context`.
-
-```
-paidsync_context({ include_tools: ['meta_ads'] })
-paidsync_exec({ tool: 'get_fb_campaign_performance', args: { date_range: 'last_7_days' } })
-```
-
-Do not guess tool names. Discover them from context.
-
-## Verification
-
-A healthy install returns real Meta tool names from `paidsync_context({ include_tools: ['meta_ads'] })`, for example `list_fb_campaigns`, `duplicate_fb_campaign`, `get_fb_performance_by_placement`. Then `list_fb_ad_accounts` returns at least one account.
-
-## Example prompts to suggest
-
-```
-Pull Meta performance for the last 7 days at campaign level. Flag anything spending
-over $500 with fewer than 5 purchases.
-```
-
-```
-Duplicate my best Meta campaign paused, then raise the ad set budget 30% on the copy.
-```
-
-```
-Create a custom audience of purchasers from the last 180 days and a 1% US lookalike
-of it.
-```
-
-More in [examples/prompts.md](./examples/prompts.md).
-
-## Troubleshooting
-
-- No tools appear. Call `paidsync_context`. If it fails, the key in the URL is wrong or expired. Recopy it from the dashboard.
-- Meta not listed as connected. The user has not completed Facebook OAuth. Send them to https://paidsync.ai/dashboard.
-- Tool call returns an account error. No active account is set. Run `list_fb_ad_accounts` then `set_fb_ad_account`.
-- Task limit hit. Free is 15 tasks a month. Plans at https://paidsync.ai/pricing.
-
-## Links
-
-- Product page: https://paidsync.ai/meta-ads-mcp
-- Signup: https://paidsync.ai/signup?plan=free
-- Dashboard: https://paidsync.ai/dashboard
-- Pricing: https://paidsync.ai/pricing
-- Repo: https://github.com/PaidSync/meta-ads-mcp
-- Support: support@paidsync.ai
+- Run any tool that offers `dry_run` as a preview first, show it to the user, and apply only after they confirm.
+- Pass `confirm_destructive` only after the user approved that exact pause, enable or removal.
+- When the user has several accounts and has not named one, ask. Never guess.
