@@ -1,7 +1,7 @@
-# Meta Ads MCP server (hosted)
+# Meta Ads MCP server for Claude, ChatGPT, Cursor and Codex (hosted by PaidSync)
 
 Connect Facebook and Instagram ads to Claude, ChatGPT, Cursor, Codex or any MCP client, and let the assistant read your results and make the changes you approve.
-This repo documents PaidSync's hosted Meta Ads MCP server: 92 Meta tools (53 read, 36 write, 3 for the connection) on one address, `https://mcp.paidsync.ai/mcp`, with no Meta developer app and nothing to host.
+This repo documents PaidSync's hosted Meta Ads MCP server: 92 Meta tools (53 read, 36 write, 3 for the connection) on one address, `https://mcp.paidsync.ai/mcp`, with no Meta developer app and nothing to host. Free for 100 tasks a month with no card. This repo holds the setup, configs and examples; the server source is not published here.
 
 ## Quickstart
 
@@ -78,6 +78,8 @@ In any chat, ask "Connect my Meta Ads". The assistant replies with a link to the
 
 Ready-made config files are in [`examples/`](./examples).
 
+Setup trouble (sign-in loops, a missing account, 0 tools)? See [TROUBLESHOOTING.md](https://github.com/PaidSync/paidsync-mcp/blob/main/TROUBLESHOOTING.md). What each platform needs on its side (Google Ads, Meta, LinkedIn, GA4): [docs/connect-platforms.md](https://github.com/PaidSync/paidsync-mcp/blob/main/docs/connect-platforms.md).
+
 ## Five prompts to try
 
 1. "Show me the last 7 days by campaign, then by placement, and tell me which ad sets are pacing under budget." (`get_fb_performance`, `get_fb_performance_by_placement`, `get_fb_budget_pacing`)
@@ -118,7 +120,7 @@ Checks vary by tool. Most campaign creates and updates preview first; some confi
 
 ## How it compares with Meta's own server
 
-[Meta's ads MCP overview](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) says its own ads MCP server is hosted remotely at `https://mcp.facebook.com/ads` and works with any MCP-compatible AI agent (read 3 December 2026). If you only advertise on Meta, start there. PaidSync fits when Meta is one of several channels and you want Google Ads, LinkedIn, GA4, Tag Manager and Search Console in the same connection. Checks vary by tool on PaidSync too: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call.
+[Meta's ads MCP overview](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) says its own ads MCP server is hosted remotely at `https://mcp.facebook.com/ads` and works with any MCP-compatible AI agent, and that it reads reporting and creates and edits campaigns, ad sets and ads (read 11 December 2026). If you only advertise on Meta, start there. PaidSync fits when Meta is one of several channels and you want Google Ads, LinkedIn, GA4, Tag Manager and Search Console in the same connection. Checks vary by tool on PaidSync too: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call.
 
 ## FAQ
 
@@ -145,9 +147,9 @@ You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can 
 ## Where the numbers come from
 
 - Meta tools, 92 (53 read, 36 write, 3 for the connection): [paidsync.ai/meta-ads-mcp](https://paidsync.ai/meta-ads-mcp) and [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json).
-- 630+ tools across 14 platforms: the live server count, as shown on [paidsync.ai/meta-ads-mcp](https://paidsync.ai/meta-ads-mcp).
+- 630+ tools across 14 platforms: tools that call an ad or analytics platform's API, from [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) (636 on 11 December 2026). The server's own catalog also holds account, helper and cross-platform tools, so `paidsync_context` lists more.
 
-Checked on 3 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
+Checked on 11 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
 
 More setup guides: [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex). Product page: [paidsync.ai/meta-ads-mcp](https://paidsync.ai/meta-ads-mcp).
 
