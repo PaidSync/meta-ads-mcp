@@ -1,6 +1,6 @@
 # Meta Ads prompts
 
-Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the Meta Ads address of PaidSync is connected. In ChatGPT this address lists reports and few or no change tools.
+Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the Meta Ads address of PaidSync is connected. In ChatGPT this address lists reports and four change tools, for creating a campaign, ad set, creative and ad.
 
 ## 1. Weekly read
 
@@ -61,7 +61,7 @@ Tools: `list_fb_audiences`, `create_fb_lookalike_audience`
 ## 8. Test a new audience
 
 ```
-Preview a paused copy of my best ad set, then change the copy to a new interest audience.
+Copy my best ad set as paused, after showing me the preview. Then preview a new interest audience on the copy.
 ```
 
 Tools: `duplicate_fb_adset`, `search_fb_interests`, `update_fb_adset`

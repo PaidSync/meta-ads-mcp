@@ -15,7 +15,7 @@ Kind: `read` changes nothing. `change` writes to the platform. `connection` sign
 | `connect_platform` | connection |  | Returns a sign-in link to connect Meta Ads to PaidSync. |
 | `facebook_auth_status` | read |  | Shows whether Meta is connected, with which login, and when the sign-in expires. |
 | `set_fb_ad_account` | connection |  | Chooses the ad account later calls work on. |
-| `disconnect_facebook_ads` | connection | only if asked | Disconnects Meta from PaidSync and deletes the stored tokens; runs at once unless you ask for a preview. |
+| `disconnect_facebook_ads` | connection | only if asked | Disconnects Meta from PaidSync and deletes the stored tokens; needs an explicit confirmation, and shows a preview only if you ask for one. |
 | `list_fb_ad_accounts` | read |  | Lists the ad accounts your connected logins can open. |
 | `get_fb_account_info` | read |  | Shows the account's currency, time zone, status, spending limit and balance. |
 | `paidsync_report_issue` | connection |  | Sends PaidSync a short description of a problem; changes nothing in Meta. |
