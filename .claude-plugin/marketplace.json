@@ -1,0 +1,17 @@
+{
+  "name": "paidsync-meta-ads-mcp",
+  "description": "Facebook and Instagram ad tools for Claude Code, served from a hosted Meta-only address by PaidSync.ai.",
+  "owner": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "plugins": [
+    {
+      "name": "paidsync-meta-ads",
+      "source": "./",
+      "description": "Lets Claude Code read Facebook and Instagram ad results by placement, age or country, find ads stuck in review, check pixel events, and build or edit campaigns, ad sets, creatives and audiences.",
+      "category": "marketing"
+    }
+  ]
+}

@@ -55,9 +55,11 @@ https://mcp.paidsync.ai/mcp/meta-ads
 
 Nothing to install, no key. On the first call your client shows the PaidSync sign-in; a Google sign-in there opens an account for new users, and email sign-up is at [paidsync.ai/signup](https://paidsync.ai/signup).
 
-**Claude (claude.ai and Claude Desktop).** Open Customize, then Connectors, click `+`, choose Add custom connector and paste the address. Keep OAuth as the sign-in method, click Connect and press Approve. Claude clients also get the five lead form and customer list tools. Team and Enterprise need an Owner to add the connector once; free Claude accounts can hold a single custom connector ([details](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)). [The directory listing](https://claude.ai/directory/connectors/paidsync-mcpp) connects the 14-platform address, and [Meta Ads Skills by PaidSync.ai](https://claude.com/marketplace/plugins/meta-ads-skills-by-paidsync-ai) adds ready-made Meta skills.
+**Claude (claude.ai and Claude Desktop).** Open Customize, then Connectors, click `+`, choose Add custom connector and paste the address. OAuth is the sign-in method; click Connect, then Approve. Claude clients also get the five lead form and customer list tools. Team and Enterprise need an Owner to add the connector once; free Claude accounts can hold a single custom connector ([details](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)). [The directory listing](https://claude.ai/directory/connectors/paidsync-mcpp) connects the 14-platform address, and [Meta Ads Skills by PaidSync.ai](https://claude.com/marketplace/plugins/meta-ads-skills-by-paidsync-ai) adds ready-made Meta skills.
 
 **ChatGPT.** In ChatGPT this address lists 57 tools, and only four of them change something in the account: creating a campaign, an ad set, a creative and an ad. The listed app has more change tools, so use it if you want to edit campaigns from ChatGPT. You find the [app](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc) under Plugins, published by Advanced Technology Labs LLC, which operates PaidSync. This address on its own goes in through Add custom MCP server on ChatGPT's website ([steps](https://developers.openai.com/api/docs/guides/custom-mcp-server)).
+
+**Claude Code plugin.** `/plugin install paidsync-meta-ads --marketplace PaidSync/meta-ads-mcp`. The Meta Ads Skills plugin above brings its own connection, so choose one of the two.
 
 **Claude Code.** One command, then `/mcp` in a session to sign in (add `--scope user` for all your projects):
 
@@ -83,9 +85,21 @@ url = "https://mcp.paidsync.ai/mcp/meta-ads"
 default_tools_approval_mode = "writes"
 ```
 
+**Gemini CLI.** `gemini extensions install https://github.com/PaidSync/meta-ads-mcp` adds the address. Then run `/mcp auth paidsync-meta-ads`.
+
 **Then connect the ad account.** Ask "Connect my Meta Ads" and follow the link to Facebook's own screen. Keep every business and ad account you need ticked there, because an account you leave out stays invisible. "List my Meta ad accounts" shows what came through.
 
-Ready-made files, Devin and Windsurf included, are in [examples](./examples). An AI agent can follow [llms-install.md](./llms-install.md). If an ad account is missing or the client shows 0 tools, see [the troubleshooting page](https://github.com/PaidSync/paidsync-mcp/blob/main/TROUBLESHOOTING.md).
+Ready-made files, Devin and Windsurf included, are in [examples](./examples). An AI agent can follow [llms-install.md](./llms-install.md). If an ad account is missing or the client shows 0 tools, see [docs/troubleshooting.md](./docs/troubleshooting.md).
+
+## Let your assistant read this repository
+
+The program in [help-server](./help-server/server.mjs) gives an assistant this documentation as tools: find the right Meta tool for a question, see what it changes, check a limit, look up a fix. It runs on your own computer, never logs in to Facebook and has no access to ads, leads or pixels. Node.js 20 or newer is enough:
+
+```bash
+claude mcp add meta-ads-help -- node "$PWD/help-server/server.mjs"
+```
+
+Run it where you cloned the repository. A [Dockerfile](./Dockerfile) is included.
 
 ## How it compares with Meta's own server
 
@@ -95,7 +109,7 @@ Ready-made files, Devin and Windsurf included, are in [examples](./examples). An
 
 ### Which Meta Ads MCP server should I use?
 
-It depends on the job. [Meta's own hosted server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) is the natural start if Meta is your only channel, or if you need to create catalogs or lift studies. PaidSync is built for teams that run Meta next to other platforms. Compare the tool lists against the tasks you run.
+[Meta's own hosted server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) is the natural start if Meta is your only channel, or if you need to create catalogs or lift studies. PaidSync is built for teams that run Meta next to other platforms.
 
 ### Do I need a Meta developer app or an access token?
 
@@ -109,4 +123,4 @@ Setup guides: [Claude](https://paidsync.ai/connect/meta-ads-to-claude), [ChatGPT
 
 Found a wrong number or a broken tool? [Write an issue](../../issues/new) with the tool name and the error text, never a token or a customer's data ([what to include](./CONTRIBUTING.md)). For billing or access, mail support@paidsync.ai.
 
-Contents of this repository: MIT, see [LICENSE](./LICENSE). The server is hosted by PaidSync and its source is not published here.
+[MIT](./LICENSE) covers the files here. The server itself is PaidSync's hosted service, with closed source.
