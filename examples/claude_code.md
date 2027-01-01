@@ -5,14 +5,14 @@ PaidSync is a hosted remote MCP server. There is nothing to install and no key t
 ## 1. Add the server
 
 ```bash
-claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
+claude mcp add --transport http paidsync-meta-ads https://mcp.paidsync.ai/mcp/meta-ads
 ```
 
 That registers the server for the current project. Add `--scope user` to make it available in every project.
 
 ## 2. Sign in
 
-Start a session, type `/mcp`, pick `paidsync` and sign in with your PaidSync login in the browser window that opens. Claude Code stores the OAuth token for you. New to PaidSync? Continue with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
+Start a session, type `/mcp`, pick `paidsync-meta-ads` and sign in with your PaidSync login in the browser window that opens. Claude Code stores the OAuth token for you. New to PaidSync? Continue with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
 
 ## 3. Check it
 
@@ -28,7 +28,7 @@ List my Meta ad accounts and show last 7 days spend by campaign.
 
 ## 4. Connect Meta Ads
 
-If the assistant finds no Meta Ads account, the MCP link works but the ad account is not connected yet. Ask:
+If the assistant finds no Meta Ads account, the server works but the ad account is not connected yet. Ask:
 
 ```
 Connect my Meta Ads
@@ -43,19 +43,19 @@ Prefer the OAuth sign-in above. For runs where nobody can sign in, keep a PaidSy
 ```json
 {
   "mcpServers": {
-    "paidsync": {
+    "paidsync-meta-ads": {
       "type": "http",
-      "url": "https://mcp.paidsync.ai/mcp",
+      "url": "https://mcp.paidsync.ai/mcp/meta-ads",
       "headers": { "Authorization": "Bearer ${PAIDSYNC_API_KEY}" }
     }
   }
 }
 ```
 
-Applying a change to Google Ads still requires the OAuth sign-in. On other platforms a key can apply changes too, so treat it like a password and prefer OAuth.
+A key can apply changes as well as read, so treat it like a password and prefer OAuth.
 
 ## Troubleshooting
 
-- **`paidsync` missing from `claude mcp list`.** The add command ran in another directory with local scope. Run it again with `--scope user`.
-- **Only a few tools listed.** Expected. PaidSync lists a starter set. `paidsync_context` returns the full grouped catalog and `paidsync_tool_detail` gives a tool's exact arguments.
-- **Sign-in loop or 401.** Type `/mcp`, pick `paidsync` and sign in again.
+- **`paidsync-meta-ads` missing from `claude mcp list`.** The add command ran in another directory with local scope. Run it again with `--scope user`.
+- **A tool for another platform is missing.** Expected. This address carries Meta Ads only. For every platform, add `https://mcp.paidsync.ai/mcp` instead.
+- **Sign-in loop or 401.** Type `/mcp`, pick `paidsync-meta-ads` and sign in again.

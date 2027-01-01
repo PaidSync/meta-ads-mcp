@@ -1,12 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "ai.paidsync/meta-ads-mcp",
-  "description": "Run Meta Ads on Facebook and Instagram from any AI assistant. 92 tools, changes with dry run.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PaidSync/meta-ads",
+  "title": "Meta Ads by PaidSync.ai",
+  "description": "Facebook and Instagram ads: results by placement or age, plus campaigns, ads and audiences to edit.",
   "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/meta-ads-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/meta-ads-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.paidsync.ai/mcp"
+      "url": "https://mcp.paidsync.ai/mcp/meta-ads"
     }
   ]
 }

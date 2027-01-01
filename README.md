@@ -1,166 +1,112 @@
 # Meta Ads MCP server for Claude, ChatGPT, Cursor and Codex (hosted by PaidSync)
 
-Connect Facebook and Instagram ads to Claude, ChatGPT, Cursor, Codex or any MCP client, and let the assistant read your results and make the changes you approve.
-This repo documents PaidSync's hosted Meta Ads MCP server: 92 Meta tools (53 read, 36 write, 3 for the connection) on one address, `https://mcp.paidsync.ai/mcp`, with no Meta developer app and nothing to host. Free for 100 tasks a month with no card. This repo holds the setup, configs and examples; the server source is not published here.
+Connect Facebook and Instagram ads to Claude, ChatGPT, Cursor, Codex or any MCP client. The assistant reads your results and makes the changes you ask for.
 
-## Quickstart
+- **Address:** `https://mcp.paidsync.ai/mcp/meta-ads`
+- **Tools:** 99 Meta tools (55 read, 40 change, 4 for the connection), plus 5 for lead forms and customer lists that only Claude clients get. Each one is described in [docs/tools.md](./docs/tools.md).
+- **Setup:** sign in with OAuth, no Meta developer app and nothing to host.
+- **Plans:** a free plan, no card ([pricing](https://paidsync.ai/pricing)).
 
-The server address is the same for every client.
+You get Facebook and Instagram ads here and nothing else, which keeps the tool list short. If the same chat should also see Google Ads, TikTok or GA4, add `https://mcp.paidsync.ai/mcp` instead: one connection, 14 platforms, 770+ tools ([how](https://github.com/PaidSync/paidsync-mcp)). Both take the same PaidSync login. PaidSync is a third party, independent of Meta.
 
-```
-https://mcp.paidsync.ai/mcp
-```
+## Prompts to try
 
-There is no API key in the address and nothing to install or host. Each client signs you in to PaidSync with OAuth the first time it calls the server. New to PaidSync? Signing in with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
-
-### Claude (claude.ai and Claude Desktop)
-
-1. Open [PaidSync in the Claude connector directory](https://claude.ai/directory/connectors/paidsync-mcpp) and click Connect. Or open Customize, then Connectors, click `+`, search `PaidSync` and click Connect.
-2. Sign in to PaidSync and press Approve.
-3. On a client with no directory, add a custom connector with the server address above instead. On a Team or Enterprise plan, an Owner adds it first under Organization settings, then Connectors.
-
-### ChatGPT
-
-1. The PaidSync app is listed in ChatGPT's directory. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
-2. Click Install plugin and sign in with your PaidSync login.
-3. To add it as a custom MCP server instead, use ChatGPT on the web ([OpenAI's guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)): open Plugins, select `+`, then Add custom MCP server. Enter a name and the server address above, choose OAuth, review the risk warning, select Create as a plugin, then install the plugin and start a new chat. Workspace permissions can restrict this.
-
-ChatGPT's app makes Meta changes as well as reports.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
-```
-
-Then type `/mcp` inside a session, pick `paidsync` and sign in. Add `--scope user` to make it available in every project. To share it with a team, commit a `.mcp.json` at the repo root:
-
-```json
-{
-  "mcpServers": {
-    "paidsync": { "type": "http", "url": "https://mcp.paidsync.ai/mcp" }
-  }
-}
-```
-
-### Cursor
-
-Add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project:
-
-```json
-{
-  "mcpServers": {
-    "paidsync": { "url": "https://mcp.paidsync.ai/mcp" }
-  }
-}
-```
-
-Open Cursor Settings, then MCP, and sign in when Cursor asks. Windsurf takes the same entry with `serverUrl` in `~/.codeium/windsurf/mcp_config.json`.
-
-### Codex
-
-```bash
-codex mcp add paidsync --url https://mcp.paidsync.ai/mcp
-codex mcp login paidsync
-```
-
-The login opens a browser window for your PaidSync sign-in. The entry lands in `~/.codex/config.toml`, which the Codex CLI, the IDE extension and Codex in the ChatGPT desktop app all read. To have Codex ask before any PaidSync tool that is not read-only, add the last line below to the entry:
-
-```toml
-[mcp_servers.paidsync]
-url = "https://mcp.paidsync.ai/mcp"
-default_tools_approval_mode = "writes"
-```
-
-### Then connect your ad account
-
-In any chat, ask "Connect my Meta Ads". The assistant replies with a link to the platform's own sign-in screen, so PaidSync never sees that password. You can also connect from the PaidSync dashboard; both routes use the same PaidSync login.
-
-Ready-made config files are in [`examples/`](./examples).
-
-Setup trouble (sign-in loops, a missing account, 0 tools)? See [TROUBLESHOOTING.md](https://github.com/PaidSync/paidsync-mcp/blob/main/TROUBLESHOOTING.md). What each platform needs on its side (Google Ads, Meta, LinkedIn, GA4): [docs/connect-platforms.md](https://github.com/PaidSync/paidsync-mcp/blob/main/docs/connect-platforms.md).
-
-## Five prompts to try
-
-1. "Show me the last 7 days by campaign, then by placement, and tell me which ad sets are pacing under budget." (`get_fb_performance`, `get_fb_performance_by_placement`, `get_fb_budget_pacing`)
-2. "Which ads have a cost per purchase above $60 this week? Preview pausing their ad sets." (`get_fb_ad_performance`, `pause_fb_adset`)
+1. "Show me the last 7 days by campaign, then by placement." (`get_fb_performance`, `get_fb_performance_by_placement`)
+2. "Which ads have a cost per purchase above $60 this week? Preview pausing their ad sets. Do not apply yet." (`get_fb_ad_performance`, `pause_fb_adset`)
 3. "Break down last month's results by age and gender, then by country." (`get_fb_performance_by_age_gender`, `get_fb_performance_by_country`)
-4. "Are any of my ads stuck in review or limited? Tell me why." (`get_delivery_issues`)
-5. "Is my pixel firing purchase events? Show the last 7 days." (`list_fb_pixels`, `get_fb_pixel_events`)
+4. "Are any of my ads or ad sets stuck in review or limited? Tell me why." (`get_delivery_issues`)
+5. "Is my pixel firing purchase events? Show the last 7 days of pixel events." (`list_fb_pixels`, `get_fb_pixel_events`)
 
-More in [`examples/prompts.md`](./examples/prompts.md).
+More in [examples/prompts.md](./examples/prompts.md).
 
 ## What it can do
 
-- **Read.** Campaign, ad set and ad performance, breakdowns by placement, device, country, age and gender and time, budget pacing, delivery issues, pixel events, custom conversions, lead form counts, account activity and the Meta Ad Library.
-- **Change.** Budgets, status, schedules and targeting on campaigns, ad sets and ads; audiences; account spend controls.
-- **Create.** Campaigns, ad sets, ads, creatives (image and video uploads), dynamic creative ads, custom, lookalike and engagement audiences, lead forms, automated rules and budget schedules.
-- **Accounts.** `list_fb_ad_accounts` and `set_fb_ad_account` keep a Business Manager with several ad accounts from writing to the wrong one.
-- **Other platforms.** The same connection reaches 14 platforms and 630+ tools, including Google Ads, LinkedIn, TikTok and GA4. See [PaidSync/paidsync-mcp](https://github.com/PaidSync/paidsync-mcp).
+- **Read.** Campaign, ad set and ad results, breakdowns by placement, device, country, age and gender and time, budget pacing, delivery issues, pixel events, custom conversions, catalogs and account activity.
+- **Change.** Budgets, status, schedules and targeting on campaigns, ad sets and ads; audiences; pixel settings; account-wide audience limits; who has access to the ad account.
+- **Create.** Campaigns, ad sets, ads, creatives (image, video and carousel), dynamic creative ads, custom, lookalike and engagement audiences, lead forms, custom conversions, automated rules and budget schedules.
+- **Accounts.** `list_fb_ad_accounts` shows every ad account your login can open and `set_fb_ad_account` picks the one to work on.
 
-## What it cannot do, or does differently
+## Limits
 
-- Advantage+ creative enhancements (automatic text, music and templates) are not switches in `create_fb_creative`. Advantage+ audience expansion is a parameter on the ad set tools and is on by default.
-- Catalogs are read, not built. Catalog sales campaigns and collection creatives are not created by this tool set.
-- Spreadsheet-style bulk import is not offered.
-- Changes that are hard to undo (pauses, deletions, a budget move of more than 50 percent) wait for an explicit confirmation.
+- Only the ad accounts you leave selected on Facebook's permission screen are visible. Connect again to add one.
+- Changes need a role on the ad account that allows managing campaigns; a view-only role gives reports only.
+- Reading leads, listing lead forms, test leads and customer list uploads are listed only to Claude clients. Reading leads also needs Meta's lead permission on the connection.
+- Uploading an image or video has no preview.
+- A campaign's objective and an ad set's attribution setting cannot be changed after creation. The attribution tools build paused replacements instead.
+- A temporary budget increase cannot be edited or cancelled through an app once it is made, because Meta offers no way to do it.
+- Meta refuses Ad Library searches for most logins. `search_ad_library` then links Meta's public Ad Library page.
+- Catalogs are read, not built.
 
 ## Checks before changes
 
-These run on the PaidSync server, whatever client you use.
+These apply in any MCP client. You can still ask for a live change, and then it happens.
 
-Checks vary by tool. Most campaign creates and updates preview first; some configuration and upload tools apply on the first call.
+- **Preview first.** 38 of the 40 change tools return a preview by default (`dry_run`) and change nothing until a second, explicit call. The two uploads (`upload_fb_ad_image`, `upload_fb_ad_video`) have none.
+- **Confirmation.** Pausing, enabling, deleting and disconnecting also refuse to run without `confirm_destructive`.
+- **Safe starting state.** New campaigns, ad sets and ads start paused unless you ask for them live.
+- **Approval in your app.** Most MCP clients can stop and ask before a tool runs. Keep it on, above all for uploads, which have no preview.
+- **Where the login is kept.** Your Meta token sits encrypted in Google Cloud in the United States until you disconnect, when it is deleted.
 
-- **Dry run first.** Most campaign create and update tools return a preview by default (`dry_run`) and change nothing until a second, explicit call. Some Google Analytics, Tag Manager and upload tools have no dry run.
-- **Confirmation for hard-to-undo moves.** On the campaign tools, pauses, enables, removals and budget changes refuse to run without `confirm_destructive`.
-- **Safe starting state.** New Google Ads and Meta campaigns start paused, and new LinkedIn campaigns start as drafts, unless you ask for them live.
-- **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before a tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
-- **Approval cards and Undo** live in the PaidSync web workspace. Over MCP, the approval step is your client's own prompt.
-- **Tokens.** Platform tokens are stored encrypted (AES-256-GCM) in Google Cloud in the United States and deleted when you disconnect.
+## Set up
+
+```
+https://mcp.paidsync.ai/mcp/meta-ads
+```
+
+Nothing to install, no key. On the first call your client shows the PaidSync sign-in; a Google sign-in there opens an account for new users, and email sign-up is at [paidsync.ai/signup](https://paidsync.ai/signup).
+
+**Claude (claude.ai and Claude Desktop).** Open Customize, then Connectors, click `+`, choose Add custom connector and paste the address. Keep OAuth as the sign-in method, click Connect and press Approve. Claude clients also get the five lead form and customer list tools. Team and Enterprise need an Owner to add the connector once; free Claude accounts can hold a single custom connector ([details](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)). [The directory listing](https://claude.ai/directory/connectors/paidsync-mcpp) connects the 14-platform address, and [Meta Ads Skills by PaidSync.ai](https://claude.com/marketplace/plugins/meta-ads-skills-by-paidsync-ai) adds ready-made Meta skills.
+
+**ChatGPT.** In ChatGPT this address lists 57 tools, and only four of them change something in the account: creating a campaign, an ad set, a creative and an ad. The listed app has more change tools, so use it if you want to edit campaigns from ChatGPT. You find the [app](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc) under Plugins, published by Advanced Technology Labs LLC, which operates PaidSync. This address on its own goes in through Add custom MCP server on ChatGPT's website ([steps](https://developers.openai.com/api/docs/guides/custom-mcp-server)).
+
+**Claude Code.** One command, then `/mcp` in a session to sign in (add `--scope user` for all your projects):
+
+```bash
+claude mcp add --transport http paidsync-meta-ads https://mcp.paidsync.ai/mcp/meta-ads
+```
+
+**Cursor.** Put this in `.cursor/mcp.json` (one project) or `~/.cursor/mcp.json` (all projects), then sign in from Customize, or from Settings, MCP in older versions:
+
+```json
+{
+  "mcpServers": {
+    "paidsync-meta-ads": { "url": "https://mcp.paidsync.ai/mcp/meta-ads" }
+  }
+}
+```
+
+**Codex.** These lines go into `~/.codex/config.toml`, followed by `codex mcp login paidsync-meta-ads`. With `writes`, Codex asks you before a tool that changes something:
+
+```toml
+[mcp_servers.paidsync-meta-ads]
+url = "https://mcp.paidsync.ai/mcp/meta-ads"
+default_tools_approval_mode = "writes"
+```
+
+**Then connect the ad account.** Ask "Connect my Meta Ads" and follow the link to Facebook's own screen. Keep every business and ad account you need ticked there, because an account you leave out stays invisible. "List my Meta ad accounts" shows what came through.
+
+Ready-made files, Devin and Windsurf included, are in [examples](./examples). An AI agent can follow [llms-install.md](./llms-install.md). If an ad account is missing or the client shows 0 tools, see [the troubleshooting page](https://github.com/PaidSync/paidsync-mcp/blob/main/TROUBLESHOOTING.md).
 
 ## How it compares with Meta's own server
 
-[Meta's ads MCP overview](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) says its own ads MCP server is hosted remotely at `https://mcp.facebook.com/ads` and works with any MCP-compatible AI agent, and that it reads reporting and creates and edits campaigns, ad sets and ads (read 11 December 2026). If you only advertise on Meta, start there. PaidSync fits when Meta is one of several channels and you want Google Ads, LinkedIn, GA4, Tag Manager and Search Console in the same connection. Checks vary by tool on PaidSync too: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call.
+[Meta's ads MCP overview](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview), read on 1 January 2027, says its server is hosted at `https://mcp.facebook.com/ads`, works with any MCP-compatible AI agent, pulls detailed reporting, creates and edits campaigns, ad sets and ads, and also covers catalog creation, A/B tests and conversion lift studies. If you only advertise on Meta, start there. PaidSync fits when Meta is one of several channels and you want Meta, Google Ads, LinkedIn, GA4 and the others in one PaidSync connection.
 
-## FAQ
+## Questions
 
-### How do I connect Meta Ads to Claude?
+### Which Meta Ads MCP server should I use?
 
-Add PaidSync from the [Claude connector directory](https://claude.ai/directory/connectors/paidsync-mcpp) (or as a custom connector at `https://mcp.paidsync.ai/mcp`), sign in and press Approve. Then ask "Connect my Meta Ads" and sign in on Facebook's own screen. Ask "List my Meta ad accounts" to check it.
-
-### How do I connect Meta Ads to ChatGPT?
-
-Install PaidSync from Plugins in ChatGPT, sign in, then ask "Connect my Meta Ads". To add it as a custom MCP server instead, follow the ChatGPT steps in the Quickstart above.
-
-### What is the best MCP server for Meta Ads?
-
-It depends on the job. [Meta's own hosted server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) is the natural start if Meta is your only channel. PaidSync is built for teams that run Meta next to Google Ads, LinkedIn and other platforms in one connection. Compare the tool lists against the tasks you actually run.
+It depends on the job. [Meta's own hosted server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) is the natural start if Meta is your only channel, or if you need to create catalogs or lift studies. PaidSync is built for teams that run Meta next to other platforms. Compare the tool lists against the tasks you run.
 
 ### Do I need a Meta developer app or an access token?
 
-No. You sign in on Meta's own Facebook screen. There is no app to create and no token to paste.
+No. You sign in on Facebook's own screen. There is no app to create and no token to paste.
 
-### Is it safe to let an AI change my ads?
+## Sources and help
 
-You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before a tool call. On PaidSync, checks vary by tool: most campaign creates and updates preview as a dry run first, campaign pauses and removals need an explicit confirmation, and new Google Ads and Meta campaigns start paused (LinkedIn as drafts). Some configuration and upload tools apply on the first call. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
+Tool counts: [docs/tools.md](./docs/tools.md), 1 January 2027; the live list in your client is the one that counts. Meta's facts: [Meta's overview page](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview), same date.
 
-## Where the numbers come from
+Setup guides: [Claude](https://paidsync.ai/connect/meta-ads-to-claude), [ChatGPT](https://paidsync.ai/connect/meta-ads-to-chatgpt), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex). Product page: [paidsync.ai/meta-ads-mcp](https://paidsync.ai/meta-ads-mcp).
 
-- Meta tools, 92 (53 read, 36 write, 3 for the connection): [paidsync.ai/meta-ads-mcp](https://paidsync.ai/meta-ads-mcp) and [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json).
-- 630+ tools across 14 platforms: tools that call an ad or analytics platform's API, from [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) (636 on 11 December 2026). The server's own catalog also holds account, helper and cross-platform tools, so `paidsync_context` lists more.
+Found a wrong number or a broken tool? [Write an issue](../../issues/new) with the tool name and the error text, never a token or a customer's data ([what to include](./CONTRIBUTING.md)). For billing or access, mail support@paidsync.ai.
 
-Checked on 11 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
-
-More setup guides: [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex). Product page: [paidsync.ai/meta-ads-mcp](https://paidsync.ai/meta-ads-mcp).
-
-## Get help
-
-- Report a tool bug or ask for a tool: [open an issue](../../issues/new) (see [`CONTRIBUTING.md`](./CONTRIBUTING.md)). Never paste a token or customer data into an issue.
-- Account questions: support@paidsync.ai
-- Plans: [paidsync.ai/pricing](https://paidsync.ai/pricing)
-
-This repository holds docs and client configs. The server itself is hosted by PaidSync, and its source is not published here.
-
-## License
-
-MIT for the contents of this repository. See [LICENSE](./LICENSE).
+Contents of this repository: MIT, see [LICENSE](./LICENSE). The server is hosted by PaidSync and its source is not published here.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paidsync-meta-ads": {
+      "url": "https://mcp.paidsync.ai/mcp/meta-ads",
+      "transport": "http"
+    }
+  }
+}

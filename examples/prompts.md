@@ -1,16 +1,14 @@
 # Meta Ads prompts
 
-Paste these into Claude, ChatGPT, Cursor, Codex or any MCP client once PaidSync is connected.
-
-Most prompts below that change something preview first and wait for your confirmation. Checks vary by tool: some configuration and upload tools apply on the first call, so read the tool's notes before you approve.
+Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the Meta Ads address of PaidSync is connected. In ChatGPT this address lists reports and few or no change tools.
 
 ## 1. Weekly read
 
 ```
-Show me the last 7 days by campaign, then by placement, and tell me which ad sets are pacing under budget.
+Show me the last 7 days by campaign, then by placement.
 ```
 
-Tools: `get_fb_performance`, `get_fb_performance_by_placement`, `get_fb_budget_pacing`
+Tools: `get_fb_performance`, `get_fb_performance_by_placement`
 
 ## 2. Pause the expensive ones, previewed
 
@@ -44,31 +42,39 @@ Is my pixel firing purchase events? Show the last 7 days of pixel events.
 
 Tools: `list_fb_pixels`, `get_fb_pixel_events`
 
-## 6. Lookalike, previewed
+## 6. Budget pacing
+
+```
+My monthly Meta budget is $5,000. Am I on track, and where will the month end?
+```
+
+Tools: `get_fb_budget_pacing`
+
+## 7. Lookalike, previewed
 
 ```
 Build a lookalike audience from my purchasers list, as a preview.
 ```
 
-Tools: `create_fb_lookalike_audience`
+Tools: `list_fb_audiences`, `create_fb_lookalike_audience`
 
-## 7. Test a new audience
-
-```
-Duplicate my best ad set with a new interest audience, paused.
-```
-
-Tools: `duplicate_fb_adset`, `search_fb_interests`
-
-## 8. Lead forms
+## 8. Test a new audience
 
 ```
-Show the leads count and cost per lead for each lead form this month.
+Preview a paused copy of my best ad set, then change the copy to a new interest audience.
 ```
 
-Tools: `list_fb_lead_forms`, `get_fb_adset_performance`
+Tools: `duplicate_fb_adset`, `search_fb_interests`, `update_fb_adset`
 
-## 9. Pick an account
+## 9. Creative fatigue
+
+```
+Which of my ads does Meta flag for creative fatigue?
+```
+
+Tools: `get_fb_ad_performance`
+
+## 10. Pick an account
 
 ```
 List my Meta ad accounts and switch to the one for the EU store.
@@ -76,12 +82,4 @@ List my Meta ad accounts and switch to the one for the EU store.
 
 Tools: `list_fb_ad_accounts`, `set_fb_ad_account`
 
-## 10. Ad Library
-
-```
-What ads are competitors running in the Meta Ad Library for 'running shoes'?
-```
-
-Tools: `search_ad_library`
-
-Tool names come from the PaidSync tool pages on paidsync.ai. `paidsync_context` returns the live catalog.
+Every tool named here is described in [docs/tools.md](../docs/tools.md).
