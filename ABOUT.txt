@@ -1,0 +1,8 @@
+About:
+Meta Ads MCP server hosted by PaidSync.ai. 99 tools for Facebook and Instagram ads in Claude, Cursor, Codex and ChatGPT: results, delivery issues, budgets, audiences, creatives.
+
+Topics:
+meta-ads, meta-ads-mcp, facebook-ads, instagram-ads, facebook-marketing-api, advertising, mcp, mcp-server, model-context-protocol, ai-agents, paidsync, claude, claude-code, chatgpt, codex, cursor, gemini, gemini-cli-extension
+
+Homepage:
+https://paidsync.ai/meta-ads-mcp?utm_source=github&utm_medium=repo&utm_campaign=meta-ads-mcp

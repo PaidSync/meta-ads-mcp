@@ -1,0 +1,24 @@
+{
+  "name": "paidsync-meta-ads",
+  "displayName": "Meta Ads MCP by PaidSync.ai",
+  "version": "1.0.0",
+  "description": "Lets Claude Code read Facebook and Instagram ad results by placement, age or country, find ads stuck in review, check pixel events, and build or edit campaigns, ad sets, creatives and audiences.",
+  "author": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "homepage": "https://paidsync.ai/meta-ads-mcp",
+  "repository": "https://github.com/PaidSync/meta-ads-mcp",
+  "license": "MIT",
+  "keywords": [
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "pixel",
+    "audiences",
+    "paid-social",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://paidsync.ai/privacy"
+}

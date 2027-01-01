@@ -1,0 +1,11 @@
+{
+  "name": "paidsync-meta-ads",
+  "version": "1.0.0",
+  "description": "Lets Gemini CLI read Facebook and Instagram ad results by placement, age or country, find ads stuck in review, check pixel events, and build or edit campaigns, ad sets, creatives and audiences.",
+  "mcpServers": {
+    "paidsync-meta-ads": {
+      "type": "http",
+      "url": "https://mcp.paidsync.ai/mcp/meta-ads"
+    }
+  }
+}
