@@ -6,7 +6,7 @@ Address: `https://mcp.paidsync.ai/mcp/meta-ads`
 
 The count is from 1 January 2027, from the version that was live. ChatGPT is given 57 of these. Your client always shows the current list.
 
-Three kinds of tool: `read` only looks, `change` writes to Meta, `connection` is for the sign-in, the choice of ad account and problem reports to PaidSync. Where Preview first says `yes`, the first call is a rehearsal: Meta receives nothing until the tool is called again to apply.
+Three kinds of tool: `read` only looks, `change` writes to Meta, `connection` is for the sign-in, the choice of ad account and problem reports to PaidSync. Where Preview first says `yes`, the tool rehearses by default: Meta receives nothing until a call tells it to apply.
 
 ## Connection and accounts
 

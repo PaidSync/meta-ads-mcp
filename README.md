@@ -41,7 +41,7 @@ More in [examples/prompts.md](./examples/prompts.md).
 
 These apply in any MCP client. You can still ask for a live change, and then it happens.
 
-- **Preview first.** 38 of the 40 change tools return a preview by default (`dry_run`) and change nothing until a second, explicit call. The two uploads (`upload_fb_ad_image`, `upload_fb_ad_video`) have none.
+- **Preview first.** 38 of the 40 change tools return a preview by default and change nothing until `dry_run` is set to false. The two uploads (`upload_fb_ad_image`, `upload_fb_ad_video`) have none.
 - **Confirmation.** Pausing, enabling, deleting and disconnecting also refuse to run without `confirm_destructive`.
 - **Safe starting state.** New campaigns, ad sets and ads start paused unless you ask for them live.
 - **Approval in your app.** Most MCP clients can stop and ask before a tool runs. Keep it on, above all for uploads, which have no preview.
